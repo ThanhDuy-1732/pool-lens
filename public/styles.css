@@ -1,0 +1,82 @@
+:root{color-scheme:light;--ink:#172741;--body:#456079;--nav:#172b4a;--paper:#eaf0f7;--card:#fff;--line:#d5e0ec;--teal:#076e67;--amber:#9b510f;--active:#e0f2ed;font:15px/1.5 "Avenir Next",Avenir,system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink)}
+button,select{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+a{color:var(--teal);text-underline-offset:3px}
+:focus-visible{outline:3px solid #1977bb;outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-5rem;background:white;padding:.6rem;z-index:4}
+.skip:focus{top:1rem}
+.wrap{max-width:1312px;margin:auto;padding-inline:32px}
+.mast{background:var(--nav);color:white}
+.mast-inner,.mast-right,.brand,.status-box{display:flex;align-items:center}
+.mast-inner{height:65px;justify-content:space-between}
+.brand{gap:12px;color:white;text-decoration:none;font-size:21px;font-weight:750;letter-spacing:-.045em}
+.mark{display:grid;place-items:center;border:2px solid #8ce0d4;border-radius:50%;width:27px;height:27px}
+.mark:after{content:"";width:7px;height:7px;border-radius:50%;background:#8ce0d4;box-shadow:0 0 0 4px #35526b}
+.mast-right{gap:20px;color:#d0e2ee;font-size:13px}
+.mast-right button{border:1px solid #637a98;color:white;background:transparent;border-radius:6px;padding:6px 11px}
+button:disabled{cursor:wait;opacity:.65}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:34px 0 23px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2.2rem,5.3vw,3.9rem);font-weight:780;letter-spacing:-.065em;line-height:1.03;margin-bottom:8px}
+h2{font-size:23px;letter-spacing:-.04em;line-height:1.2}
+p,.status-box{color:var(--body)}
+.status-box{gap:9px;flex-wrap:wrap;justify-content:end;font-size:12px}
+.badge{background:#d7ede8;color:#075c54;border:1px solid #abd5cd;padding:3px 10px;border-radius:20px;font-weight:740}
+.badge.sample{background:#fff2d5;color:#743e0e;border-color:#eed59e}
+.message{margin:0 0 14px;background:#fff7e5;border-left:3px solid #b86c25;padding:7px 10px;font-size:13px;color:#68380f}
+.filters{display:flex;gap:22px;align-items:end;margin:0 0 18px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend,.field{font-size:13px;font-weight:670;color:var(--body)}
+legend{margin-bottom:4px}
+.field{display:grid;gap:4px}
+select{background:white;border:1px solid var(--line);border-radius:6px;padding:6px 10px;height:36px;font-size:14px}
+.segments{display:flex;background:#dce7f3;padding:3px;border-radius:7px}
+.segments label{position:relative}
+.segments input{opacity:0;position:absolute}
+.segments span{display:block;padding:4px 11px;cursor:pointer;border-radius:4px;font-size:13px;font-weight:650;white-space:nowrap}
+.segments input:checked+span{background:white;color:#124979;box-shadow:0 1px 3px #9badc7}
+.segments input:focus-visible+span{outline:2px solid #1977bb}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#dfeaf6;border:1px solid #cedce9;border-radius:10px;overflow:hidden;margin-bottom:18px}
+.stats>div{padding:12px 19px;display:grid;gap:1px}.stats>div+div{border-left:1px solid #c8d8e9}
+.stats span,.section-label{font-size:13px;font-weight:670;color:var(--body)}
+.stats strong{font-size:34px;line-height:1.1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stats>div:last-child strong{color:var(--amber)}
+small,.source{font-size:12px;color:var(--body)}
+.workbench{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.panel{border:1px solid var(--line);background:var(--card);border-radius:11px;min-width:0;overflow:hidden}
+.panel-head{padding:16px 18px 5px;display:flex;align-items:start;justify-content:space-between;gap:10px}
+.panel-head p{font-size:13px;margin-top:4px}
+.zone{display:inline-flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;color:#82490f}
+.zone:before{content:"";width:10px;height:10px;background:#f7dfbd;border:1px solid #9b510f;border-radius:2px}
+#plot{display:block;width:100%;height:280px;cursor:crosshair}
+.source{padding:8px 18px 10px}
+.evidence{display:flex;flex-direction:column}
+.evidence .source{margin-top:auto}
+.evidence h2{overflow-wrap:anywhere}
+#detail{padding:8px 18px 3px}
+.observation{background:#e9f5f3;border-left:3px solid #16897e;padding:8px 10px;color:var(--ink);font-size:13px;border-radius:3px}
+#detail dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin:8px 0}
+#detail dl>div{padding:6px 5px 6px 0;border-bottom:1px solid #e1e9ef}
+dt{color:var(--body);font-size:12px}dd{margin:0;font-weight:690;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.retained{color:var(--amber)}
+.links{display:flex;flex-wrap:wrap;gap:6px 13px;font-size:13px}
+.pool-list .panel-head{align-items:center;padding-bottom:12px}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:650px;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:7px 13px;border-bottom:1px solid #e1e9ef}
+th:first-child,td:first-child{padding-left:18px}
+th{font-weight:680;font-size:12px;color:var(--body);background:#f1f6fb;white-space:nowrap}
+td{font-size:13px}
+td button{border:0;background:none;color:#164d78;font-weight:750;text-align:left;padding:2px 0;overflow-wrap:anywhere}
+td small{display:block}
+tr.selected{background:#e7f4f1;box-shadow:inset 3px 0 #16897e}
+.method{margin:14px 0;border-bottom:1px solid #c5d6e6;padding:6px 0 12px}
+.method summary{font-weight:720}.method p{margin-top:8px;max-width:85ch}
+footer{display:flex;justify-content:space-between;gap:16px;padding:6px 0 25px;color:var(--body);font-size:12px}
+@media(max-width:840px){.workbench{grid-template-columns:1fr}.wrap{padding-inline:20px}}
+@media(max-width:560px){.wrap{padding-inline:14px}.mast-right>span{display:none}.intro{align-items:start;flex-direction:column;padding-top:25px}.status-box{justify-content:start}.stats>div{padding:9px 7px}.stats span,.stats small{font-size:11px}.stats strong{font-size:26px}.filters{gap:11px}.segments span{padding-inline:7px}.panel-head{padding-inline:12px}.chart-panel .panel-head{flex-wrap:wrap}.source,#detail{padding-inline:12px}footer{flex-direction:column}}
+
+.gecko{display:inline-flex;gap:3px;align-items:center}.gecko img{object-fit:contain}

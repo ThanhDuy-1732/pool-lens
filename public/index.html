@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare recent Solana pools by trading volume, liquidity and base-token permissions.">
+  <title>Pool Lens — Solana market desk</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="/" aria-label="Pool Lens home"><span class="mark" aria-hidden="true"></span>Pool Lens</a>
+      <div class="mast-right"><span>Solana market desk</span><button id="refresh" type="button">↻ Refresh</button></div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div><h1 id="title">New pool watch</h1><p>Find the new Solana pools where trading activity outpaces liquidity.</p></div>
+      <div class="status-box" role="status"><span id="mode" class="badge">Loading</span><span id="stamp"></span></div>
+    </section>
+    <p id="message" class="message" hidden></p>
+    <div id="dashboard" hidden>
+      <section class="filters" aria-label="Analysis settings">
+        <fieldset><legend>Volume window</legend><div class="segments">
+          <label><input type="radio" name="window" value="h1" checked><span>1 hour</span></label>
+          <label><input type="radio" name="window" value="h6"><span>6 hours</span></label>
+          <label><input type="radio" name="window" value="h24"><span>24 hours</span></label>
+        </div></fieldset>
+        <label class="field">Thin liquidity below<select id="floor"><option value="10000">$10,000</option><option value="25000" selected>$25,000</option><option value="50000">$50,000</option><option value="100000">$100,000</option></select></label>
+      </section>
+      <section class="stats" aria-label="Cohort summary" aria-live="polite">
+        <div><span>Recent pools</span><strong id="count">—</strong><small>First page, up to 20 pools</small></div>
+        <div><span>Below liquidity threshold</span><strong id="thin">—</strong><small id="thin-note"></small></div>
+        <div><span>High turnover in thin pools</span><strong id="busy">—</strong><small>Volume at least 2× reserves</small></div>
+      </section>
+      <div class="workbench">
+        <section class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="panel-head"><div><h2 id="chart-title">Volume vs. liquidity</h2><p id="coverage"></p></div><span class="zone">Thin liquidity zone</span></div>
+          <canvas id="plot" role="img" aria-label="Scatter plot of pool trading volume versus liquidity. Use the pool table below to inspect each point."></canvas>
+          <div class="source market-source"></div>
+        </section>
+        <section class="panel evidence" aria-labelledby="evidence-title">
+          <div class="panel-head"><div><span class="section-label">Selected pool</span><h2 id="evidence-title">Pool evidence</h2><p id="pair-meta"></p></div></div>
+          <div id="detail"></div>
+          <div class="source" id="detail-source"></div>
+        </section>
+      </div>
+      <section class="panel pool-list" aria-labelledby="list-title">
+        <div class="panel-head"><div><h2 id="list-title">Pool watchlist</h2><p>Choose a pair to inspect its evidence.</p></div>
+          <label class="field">Rank by<select id="sort"><option value="turnover">Turnover</option><option value="reserve">Liquidity</option><option value="volume">Volume</option><option value="recent">Newest</option></select></label>
+        </div>
+        <div class="table-wrap" tabindex="0" aria-label="Scrollable pool watchlist">
+          <table><thead><tr><th scope="col">Pool</th><th scope="col">Liquidity</th><th scope="col" id="volume-head">Volume</th><th scope="col">Turnover</th><th scope="col">Base mint / freeze</th></tr></thead><tbody id="rows"></tbody></table>
+        </div>
+        <div class="source market-source"></div>
+      </section>
+      <details class="method" id="method">
+        <summary>How to read this dashboard</summary>
+        <p>Liquidity is the reported USD value of pool reserves. Turnover divides reported volume in the selected window by current reserves. Zero or unavailable reserves have no turnover. Pools without volume or liquidity are excluded from the chart and remain in the table. The log-like axes use log(1 + USD) to include zero.</p>
+        <p>The 2× turnover and liquidity threshold are editorial filters. Volume can include wash trading. Reserves can change quickly. Short-lived pools may have traded for only part of a window. The first page is a snapshot of recently indexed pools and is not representative of all Solana activity.</p>
+        <p>Solana RPC checks the base mint’s finalized SPL Token and Token-2022 state. Mint authority can issue more units. Freeze authority can freeze token accounts. Other Token-2022 extensions, LP ownership, prices and holder distribution require separate checks.</p>
+      </details>
+    </div>
+    <footer><a href="#main">Back to dashboard ↑</a><span>Long Tail hackathon · Analytics, Data &amp; Media</span></footer>
+  </main>
+</body>
+</html>
